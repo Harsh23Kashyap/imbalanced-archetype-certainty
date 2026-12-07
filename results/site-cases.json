@@ -1,0 +1,615 @@
+{
+ "embeddings_sha256": "81fa454bcb129d38f54e74d74480e526182a4ea1f66b0e360542f25d8dc206bd",
+ "cohort_rows": 7443,
+ "rule": "Rule: within the evaluation cohort (row index mod 5 in 1, 2, 3), for each archetype take the first 2 training errors\nand the first 2 correct rows in row order. Percentiles are the share of cohort rows with a strictly lower error score.",
+ "cases": [
+  {
+   "row": 67,
+   "true": "airplane",
+   "pred": "ship",
+   "error": true,
+   "certainty": 0.775,
+   "same_class": 5,
+   "archetype": "safe",
+   "neighbours": [
+    {
+     "row": 632,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 4558,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 844,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 1851,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 1036,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.0,
+   "pct_certainty": 0.9358
+  },
+  {
+   "row": 143,
+   "true": "airplane",
+   "pred": "ship",
+   "error": true,
+   "certainty": 0.5761,
+   "same_class": 4,
+   "archetype": "safe",
+   "neighbours": [
+    {
+     "row": 12347,
+     "label": "ship",
+     "same": false
+    },
+    {
+     "row": 692,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 3163,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 4194,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 3184,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.8861,
+   "pct_certainty": 0.9742
+  },
+  {
+   "row": 1,
+   "true": "airplane",
+   "pred": "airplane",
+   "error": false,
+   "certainty": 0.8976,
+   "same_class": 5,
+   "archetype": "safe",
+   "neighbours": [
+    {
+     "row": 4078,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 373,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 3149,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 3504,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 3446,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.0,
+   "pct_certainty": 0.8897
+  },
+  {
+   "row": 2,
+   "true": "airplane",
+   "pred": "airplane",
+   "error": false,
+   "certainty": 0.9998,
+   "same_class": 5,
+   "archetype": "safe",
+   "neighbours": [
+    {
+     "row": 24,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 2253,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 1871,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 1029,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 4915,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.0,
+   "pct_certainty": 0.4637
+  },
+  {
+   "row": 103,
+   "true": "airplane",
+   "pred": "bird",
+   "error": true,
+   "certainty": 0.445,
+   "same_class": 2,
+   "archetype": "border",
+   "neighbours": [
+    {
+     "row": 9558,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 9238,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 3750,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 11747,
+     "label": "dog",
+     "same": false
+    },
+    {
+     "row": 676,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.9694,
+   "pct_certainty": 0.9942
+  },
+  {
+   "row": 338,
+   "true": "airplane",
+   "pred": "bird",
+   "error": true,
+   "certainty": 0.5362,
+   "same_class": 2,
+   "archetype": "border",
+   "neighbours": [
+    {
+     "row": 8281,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 3906,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 9727,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 4457,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 9480,
+     "label": "bird",
+     "same": false
+    }
+   ],
+   "pct_neighbour": 0.9694,
+   "pct_certainty": 0.9816
+  },
+  {
+   "row": 323,
+   "true": "airplane",
+   "pred": "airplane",
+   "error": false,
+   "certainty": 0.8596,
+   "same_class": 3,
+   "archetype": "border",
+   "neighbours": [
+    {
+     "row": 1006,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 10191,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10063,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 3149,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 1,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.9432,
+   "pct_certainty": 0.9082
+  },
+  {
+   "row": 768,
+   "true": "airplane",
+   "pred": "airplane",
+   "error": false,
+   "certainty": 0.7313,
+   "same_class": 3,
+   "archetype": "border",
+   "neighbours": [
+    {
+     "row": 9318,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 3657,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 4095,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 9179,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 831,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.9432,
+   "pct_certainty": 0.9464
+  },
+  {
+   "row": 242,
+   "true": "airplane",
+   "pred": "ship",
+   "error": true,
+   "certainty": 0.4727,
+   "same_class": 1,
+   "archetype": "rare",
+   "neighbours": [
+    {
+     "row": 9386,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 11227,
+     "label": "deer",
+     "same": false
+    },
+    {
+     "row": 9235,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 11501,
+     "label": "deer",
+     "same": false
+    },
+    {
+     "row": 3780,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.9809,
+   "pct_certainty": 0.9918
+  },
+  {
+   "row": 971,
+   "true": "airplane",
+   "pred": "bird",
+   "error": true,
+   "certainty": 0.5844,
+   "same_class": 1,
+   "archetype": "rare",
+   "neighbours": [
+    {
+     "row": 9319,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 9715,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 8539,
+     "label": "bird",
+     "same": false
+    },
+    {
+     "row": 482,
+     "label": "airplane",
+     "same": true
+    },
+    {
+     "row": 8708,
+     "label": "bird",
+     "same": false
+    }
+   ],
+   "pct_neighbour": 0.9809,
+   "pct_certainty": 0.9721
+  },
+  {
+   "row": 4151,
+   "true": "airplane",
+   "pred": "airplane",
+   "error": false,
+   "certainty": 0.7411,
+   "same_class": 1,
+   "archetype": "rare",
+   "neighbours": [
+    {
+     "row": 10124,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10865,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10423,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10032,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 1832,
+     "label": "airplane",
+     "same": true
+    }
+   ],
+   "pct_neighbour": 0.9809,
+   "pct_certainty": 0.9432
+  },
+  {
+   "row": 5022,
+   "true": "automobile",
+   "pred": "automobile",
+   "error": false,
+   "certainty": 0.7721,
+   "same_class": 1,
+   "archetype": "rare",
+   "neighbours": [
+    {
+     "row": 4900,
+     "label": "airplane",
+     "same": false
+    },
+    {
+     "row": 11800,
+     "label": "dog",
+     "same": false
+    },
+    {
+     "row": 7841,
+     "label": "automobile",
+     "same": true
+    },
+    {
+     "row": 3379,
+     "label": "airplane",
+     "same": false
+    },
+    {
+     "row": 904,
+     "label": "airplane",
+     "same": false
+    }
+   ],
+   "pct_neighbour": 0.9809,
+   "pct_certainty": 0.9362
+  },
+  {
+   "row": 121,
+   "true": "airplane",
+   "pred": "cat",
+   "error": true,
+   "certainty": 0.9421,
+   "same_class": 0,
+   "archetype": "outlier",
+   "neighbours": [
+    {
+     "row": 10024,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10040,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10139,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10532,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10717,
+     "label": "cat",
+     "same": false
+    }
+   ],
+   "pct_neighbour": 0.9915,
+   "pct_certainty": 0.8584
+  },
+  {
+   "row": 2257,
+   "true": "airplane",
+   "pred": "dog",
+   "error": true,
+   "certainty": 0.6,
+   "same_class": 0,
+   "archetype": "outlier",
+   "neighbours": [
+    {
+     "row": 11750,
+     "label": "dog",
+     "same": false
+    },
+    {
+     "row": 11549,
+     "label": "dog",
+     "same": false
+    },
+    {
+     "row": 11703,
+     "label": "dog",
+     "same": false
+    },
+    {
+     "row": 11546,
+     "label": "dog",
+     "same": false
+    },
+    {
+     "row": 9814,
+     "label": "cat",
+     "same": false
+    }
+   ],
+   "pct_neighbour": 0.9915,
+   "pct_certainty": 0.9694
+  },
+  {
+   "row": 72,
+   "true": "airplane",
+   "pred": "airplane",
+   "error": false,
+   "certainty": 0.5954,
+   "same_class": 0,
+   "archetype": "outlier",
+   "neighbours": [
+    {
+     "row": 9842,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10048,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10705,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10345,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10703,
+     "label": "cat",
+     "same": false
+    }
+   ],
+   "pct_neighbour": 0.9915,
+   "pct_certainty": 0.9707
+  },
+  {
+   "row": 1236,
+   "true": "airplane",
+   "pred": "airplane",
+   "error": false,
+   "certainty": 0.5463,
+   "same_class": 0,
+   "archetype": "outlier",
+   "neighbours": [
+    {
+     "row": 10090,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10055,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10063,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10827,
+     "label": "cat",
+     "same": false
+    },
+    {
+     "row": 10810,
+     "label": "cat",
+     "same": false
+    }
+   ],
+   "pct_neighbour": 0.9915,
+   "pct_certainty": 0.9796
+  }
+ ]
+}

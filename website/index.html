@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Neighbour archetypes and CNN training errors</title>
+  <meta name="description" content="An independent check of the imbalanced-data archetype framework on its released CIFAR-10 embeddings, with a bench for inspecting single training rows.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs its bundled data file; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="opening">
+        <div class="opening-text">
+          <p class="kicker">Independent study of a Machine Learning paper on imbalanced data</p>
+          <h1>Do the paper's neighbour archetypes find a CNN's training errors better than its own certainty?</h1>
+          <p class="lede">Dablain, Bellinger, Krawczyk, Aha and Chawla sort each training image into safe, border, rare or outlier by how many of its 5 nearest neighbours in the network's feature space share its class. We re-derived those labels from their released CIFAR-10 embeddings, then asked a narrower question the paper does not test: which signal ranks the model's own training errors better.</p>
+          <dl class="pair-list results">
+            <dt>What the paper showed, replayed</dt>
+            <dd>Our archetype code matches the released labels on 12,406 of 12,406 rows, and safe holds the largest true-positive share in 10 of 10 classes on a 2,482-row slice.</dd>
+            <dt>Our result, held-out cohort</dt>
+            <dd>300 training errors in 7,443 rows. AUROC 0.879 for the neighbour count against 0.952 for the control, softmax certainty.</dd>
+            <dt>Difference</dt>
+            <dd>-0.073, 95% interval -0.099 to -0.046, below the preregistered -0.02 margin.</dd>
+          </dl>
+        </div>
+        <figure class="specimen" aria-labelledby="saved-title">
+          <p class="label-tag">Saved example</p>
+          <h2 id="saved-title" class="specimen-title"></h2>
+          <div id="saved-pins" class="pins-large"></div>
+          <p id="saved-text" class="specimen-text"></p>
+          <button id="open-saved" type="button" class="primary">Open this row in the bench</button>
+        </figure>
+      </header>
+
+      <div class="halves">
+        <section class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: archetypes on imbalanced CIFAR-10 training embeddings</h2>
+          <h3>What it set out to do</h3>
+          <p>Explain where a classifier trained on imbalanced data succeeds and fails, by grouping training images according to their neighbourhood in the network's learned feature space.</p>
+          <h3>Method in plain terms</h3>
+          <p>Train a ResNet-32 on CIFAR-10 cut down so class sizes fall exponentially. Embed every training image. For each image, count how many of its 5 nearest neighbours share its class: four or five makes it safe, two or three border, one rare, none an outlier.</p>
+          <h3>What we reproduced</h3>
+          <p>Run on the released embeddings, our code gives the released archetype on 12,406 of 12,406 rows. On a 2,482-row development slice, safe holds the largest share of true positives in 10 of 10 classes, matching the CIFAR-10 panel of Fig. 2 as read off the plot.</p>
+          <h3>What we could not reproduce</h3>
+          <p>Table 2 (nearest-adversary divergence) needs validation-set false positives per class, and the repository releases only per-class validation accuracy, so it stays unrun.</p>
+        </section>
+
+        <section class="half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our study: ranking training errors in the 7,443-row held-out cohort</h2>
+          <h3>Question and control</h3>
+          <p>Score each cohort row twice: by how few of its 5 neighbours share its class, and by how unsure the network's softmax is. A better signal puts the 300 training errors higher in its ranking. Softmax certainty is the control.</p>
+          <h3>Result on the held-out cohort</h3>
+          <p>Neighbour count AUROC 0.879, certainty AUROC 0.952. The difference is -0.073 with a 95% paired bootstrap interval of -0.099 to -0.046 from 2,000 resamples, half-width 0.026, under the 0.03 precision floor. Certainty ranks errors better.</p>
+          <h3>Why, within safe rows</h3>
+          <p>106 of the 300 errors sit in safe rows, where the count can only split four from five. Among the 7,020 safe rows, certainty still separates errors with AUROC 0.981. Moving from K = 5 to K = 10 changes the archetype of 2.66% of cohort rows.</p>
+          <figure class="chart-card" aria-labelledby="chart-title">
+            <h3 id="chart-title">Training errors over rows per archetype, held-out cohort of 7,443 rows</h3>
+            <div id="chart" class="scroll-region" role="region" aria-label="Error counts per archetype" tabindex="0"></div>
+            <figcaption>Bar length is errors divided by rows. Error rates rise from safe to outlier, the ordering the paper's archetypes imply.</figcaption>
+          </figure>
+          <h3>Checks on this result</h3>
+          <p>An independent validator passed 24 of 24 checks and rejected 7 of 7 planted corruptions. A clean rerun matched the first run on 25 of 25 result fields.</p>
+        </section>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Drawer bench: single rows from the held-out cohort</h2>
+        <p id="case-rule" class="muted"></p>
+        <div class="bench-grid">
+          <div class="case-list-wrap">
+            <h3 id="cases-h">Cohort rows</h3>
+            <ul id="case-list" class="case-list" aria-labelledby="cases-h"></ul>
+          </div>
+          <article class="evidence" aria-labelledby="evidence-title">
+            <h3 id="evidence-title"></h3>
+            <div id="evidence-pins" class="pins-large"></div>
+            <div class="play-row">
+              <button id="play" type="button">Place the pins one by one</button>
+              <button id="pause" type="button">Pause</button>
+              <span id="playstate" class="muted" aria-live="polite">paused</span>
+            </div>
+            <ol id="neighbour-list" class="neighbour-list"></ol>
+            <dl id="evidence-facts" class="pair-list"></dl>
+            <div class="compare">
+              <label for="compare">Compare with another row</label>
+              <select id="compare"></select>
+              <div id="compare-out" class="compare-out"></div>
+            </div>
+            <button id="export" type="button" class="primary">Export this case card</button>
+            <p class="muted small">The card is a JSON file carrying the data hash and claim ids; <code>website/tools/check_export.py</code> accepts it only if every value matches the bundled data.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, limits and sources</h2>
+        <details>
+          <summary>Methods for the cohort comparison</summary>
+          <p>The cohort is every row whose index leaves a remainder of one, two or three when divided by 5. The protocol text gives a count one higher, but that rule gives 7,443 rows, and the rule defines the cohort. Neighbours use Minkowski distance on the 64-value embedding, dropping the first returned neighbour as the self match, as the authors' code does. Both scores are negated so a higher score means more error-like, and AUROC uses mid-ranks for ties. The interval is a percentile bootstrap resampling errors and correct rows separately.</p>
+        </details>
+        <details>
+          <summary>Limits of the cohort comparison</summary>
+          <ul>
+            <li>One trained model, one run, CIFAR-10 training rows only; nothing here covers validation errors or the paper's other datasets.</li>
+            <li>These are errors on rows the network trained on, so certainty reflects fit; the comparison may differ on held-out images.</li>
+            <li>Rows share neighbours, so they are not independent, and the interval is approximate.</li>
+            <li>The paper aims to explain errors to people, not to detect them. This study tests only the ranking question.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Every claim on this page</summary>
+          <ul id="claim-list" class="claim-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licences</summary>
+          <ul>
+            <li>Paper: Dablain, Bellinger, Krawczyk, Aha, Chawla, "Understanding imbalanced data: XAI &amp; interpretable ML framework", Machine Learning, 2024, DOI 10.1007/s10994-023-06414-w.</li>
+            <li>Embeddings and the authors' code: their public repository at commit 9496e71, MIT licence. The case values on this page are read from that released embeddings file after a hash check.</li>
+            <li>Class names follow the standard CIFAR-10 order.</li>
+            <li>Design review used Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Understanding imbalanced data: XAI &amp; interpretable ML framework"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Structural numbers: publication year, network depth, HTTP status on the 404 page
+2024
+32
+404
+# Licence version (CC BY 4.0) and the paper's DOI prefix
+4.0
+10.1007

@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["archetype-bench-prefs"],
+  "steps": [
+    {"name": "select a border error row", "actions": [{"click": "[data-row='103']"}], "expect": [{"text": ["#evidence-title", "Row 103"]}, {"count": ["#neighbour-list li", 5]}]},
+    {"name": "compare with an outlier error", "actions": [{"select": ["#compare", "2257"]}], "expect": [{"text": ["#compare-out", "Row 2257"]}]},
+    {"name": "open the saved example", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#evidence-title", "Row 67"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["light", "dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 5
+}

@@ -1,0 +1,40 @@
+{
+ "cohort_rows": 7443,
+ "cohort_errors": 300,
+ "auroc_neg_nc": 0.8788655560222128,
+ "auroc_neg_certainty": 0.9516762331420038,
+ "diff_nc_minus_certainty": -0.07281067711979095,
+ "ci95": [
+  -0.09932147440384534,
+  -0.04641543002473292
+ ],
+ "ci_halfwidth": 0.02645302218955621,
+ "verdict": "certainty better (hypothesis supported)",
+ "mechanism_auroc_certainty_within_safe": 0.9811006926061969,
+ "mechanism_safe_rows": 7020,
+ "mechanism_safe_errors": 106,
+ "secondary_archetype_change_k5_to_k10": 0.026602176541717048,
+ "secondary_error_rate_by_archetype": {
+  "safe": [
+   106,
+   7020
+  ],
+  "border": [
+   88,
+   281
+  ],
+  "rare": [
+   53,
+   79
+  ],
+  "outlier": [
+   53,
+   63
+  ]
+ },
+ "seed": 20261202,
+ "reps": 2000,
+ "margin": 0.02,
+ "embeddings_sha256": "81fa454bcb129d38f54e74d74480e526182a4ea1f66b0e360542f25d8dc206bd"
+}
+returncode=0 seconds=3.381

@@ -1,0 +1,233 @@
+{
+ "validator": "validate/validate_endpoint.py",
+ "inputs": {
+  "results/runs/endpoint-1/result.json": "c2f4246a3c114208fe343ff649429514f485ea696a4f0a7be845281a9c2ad631",
+  "private/code-xai/data/CE_cifar10_train.csv": "81fa454bcb129d38f54e74d74480e526182a4ea1f66b0e360542f25d8dc206bd",
+  "PROTOCOL.md": "ac40720c016b207be727eb0688107205d0b6f827dd98c68635e3a92b20aa55ab"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "data sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "81fa454bcb129d38f54e74d74480e526182a4ea1f66b0e360542f25d8dc206bd"
+  },
+  {
+   "name": "result records the same data sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "row count 12,406",
+   "ok": true,
+   "detail": "12406"
+  },
+  {
+   "name": "split: fold sizes and cohort excludes fold 0",
+   "ok": true,
+   "detail": "fold sizes [2482, 2481, 2481, 2481, 2481]; PROTOCOL.md text says 7,444 cohort rows but its rule (index mod 5 in 1, 2, 3) gives 7443"
+  },
+  {
+   "name": "error floor 200 met, so fold 4 not added",
+   "ok": true,
+   "detail": "300"
+  },
+  {
+   "name": "count cohort_rows",
+   "ok": true,
+   "detail": "reported 7443, recomputed 7443"
+  },
+  {
+   "name": "count cohort_errors",
+   "ok": true,
+   "detail": "reported 300, recomputed 300"
+  },
+  {
+   "name": "count mechanism_safe_rows",
+   "ok": true,
+   "detail": "reported 7020, recomputed 7020"
+  },
+  {
+   "name": "count mechanism_safe_errors",
+   "ok": true,
+   "detail": "reported 106, recomputed 106"
+  },
+  {
+   "name": "value auroc_neg_nc",
+   "ok": true,
+   "detail": "reported 0.8788655560222128, recomputed np.float64(0.8788655560222128)"
+  },
+  {
+   "name": "value auroc_neg_certainty",
+   "ok": true,
+   "detail": "reported 0.9516762331420038, recomputed np.float64(0.9516762331420038)"
+  },
+  {
+   "name": "value diff_nc_minus_certainty",
+   "ok": true,
+   "detail": "reported -0.07281067711979095, recomputed np.float64(-0.07281067711979095)"
+  },
+  {
+   "name": "value mechanism_auroc_certainty_within_safe",
+   "ok": true,
+   "detail": "reported 0.9811006926061969, recomputed np.float64(0.9811006926061969)"
+  },
+  {
+   "name": "value secondary_archetype_change_k5_to_k10",
+   "ok": true,
+   "detail": "reported 0.026602176541717048, recomputed 0.026602176541717048"
+  },
+  {
+   "name": "archetype error and row counts",
+   "ok": true,
+   "detail": "recomputed {'safe': [106, 7020], 'border': [88, 281], 'rare': [53, 79], 'outlier': [53, 63]}"
+  },
+  {
+   "name": "identity: archetype rows and errors sum to cohort",
+   "ok": true,
+   "detail": "sums over safe, border, rare, outlier"
+  },
+  {
+   "name": "identity: mechanism counts equal safe archetype",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: D equals AUROC difference",
+   "ok": true,
+   "detail": "-0.07281067711979095"
+  },
+  {
+   "name": "identity: half-width equals half the interval",
+   "ok": true,
+   "detail": "0.02645302218955621"
+  },
+  {
+   "name": "identity: interval contains D",
+   "ok": true,
+   "detail": "[-0.09932147440384534, -0.04641543002473292]"
+  },
+  {
+   "name": "verdict follows the decision rule",
+   "ok": true,
+   "detail": "rule gives 'certainty better (hypothesis supported)'"
+  },
+  {
+   "name": "interval matches an independent bootstrap within 0.005",
+   "ok": true,
+   "detail": "reported [-0.09932147440384534, -0.04641543002473292], independent [-0.099321, -0.046415]"
+  },
+  {
+   "name": "independent bootstrap gives the same verdict",
+   "ok": true,
+   "detail": "certainty better (hypothesis supported)"
+  },
+  {
+   "name": "settings seed, reps, margin",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder rows of the data (hash check bypassed)",
+   "rejected": true,
+   "failed_checks": [
+    "count cohort_errors",
+    "count mechanism_safe_rows",
+    "count mechanism_safe_errors",
+    "value auroc_neg_nc"
+   ]
+  },
+  {
+   "name": "score change: certainty AUROC plus 0.0001",
+   "rejected": true,
+   "failed_checks": [
+    "value auroc_neg_certainty",
+    "identity: D equals AUROC difference"
+   ]
+  },
+  {
+   "name": "score change: interval upper bound set to 0",
+   "rejected": true,
+   "failed_checks": [
+    "identity: half-width equals half the interval",
+    "verdict follows the decision rule",
+    "interval matches an independent bootstrap within 0.005"
+   ]
+  },
+  {
+   "name": "membership change: one cohort error row dropped",
+   "rejected": true,
+   "failed_checks": [
+    "count cohort_rows",
+    "count cohort_errors",
+    "count mechanism_safe_rows",
+    "count mechanism_safe_errors"
+   ]
+  },
+  {
+   "name": "membership change: 50 development rows added",
+   "rejected": true,
+   "failed_checks": [
+    "count cohort_rows",
+    "count mechanism_safe_rows",
+    "value auroc_neg_nc",
+    "value auroc_neg_certainty"
+   ]
+  },
+  {
+   "name": "label flip: one correct cohort row given another true label",
+   "rejected": true,
+   "failed_checks": [
+    "count cohort_errors",
+    "count mechanism_safe_rows",
+    "value auroc_neg_nc",
+    "value auroc_neg_certainty"
+   ]
+  },
+  {
+   "name": "count change: one extra safe error",
+   "rejected": true,
+   "failed_checks": [
+    "archetype error and row counts",
+    "identity: archetype rows and errors sum to cohort",
+    "identity: mechanism counts equal safe archetype"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.07281067711979095,
+  "cohort_rows": 7443,
+  "cohort_errors": 300,
+  "auroc_neg_nc": 0.8788655560222128,
+  "auroc_neg_certainty": 0.9516762331420038,
+  "mechanism_auroc_certainty_within_safe": 0.9811006926061969,
+  "mechanism_safe_rows": 7020,
+  "mechanism_safe_errors": 106,
+  "secondary_archetype_change_k5_to_k10": 0.026602176541717048,
+  "secondary_error_rate_by_archetype": {
+   "safe": [
+    106,
+    7020
+   ],
+   "border": [
+    88,
+    281
+   ],
+   "rare": [
+    53,
+    79
+   ],
+   "outlier": [
+    53,
+    63
+   ]
+  },
+  "ci95": [
+   -0.09932147440384534,
+   -0.04641543002473292
+  ]
+ },
+ "notes": "Point values recomputed exactly; the bootstrap interval uses this validator's own random stream (numpy default_rng, seed 20261202), so it is compared within 0.005 and by verdict."
+}

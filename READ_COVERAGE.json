@@ -1,0 +1,97 @@
+{
+ "paper": {
+  "title": "Understanding imbalanced data: XAI & interpretable ML framework",
+  "version": "DOI 10.1007/s10994-023-06414-w (publisher version via NRC Publications Archive)",
+  "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=cde6bf62-f377-4001-9c10-9451233cc9c7",
+  "pdf_sha256": "a42e86ab13fd0cfde9aa71e9b6a9baa2759d07ae91d255174c76e5d12be34e95"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "3 Framework (3.1 Feature embeddings, 3.2 Class archetypes, 3.3 Nearest adversaries, 3.4 Feature map overlap, 3.5 Colors)",
+  "4.1 Experimental set-up and Table 1",
+  "4.2 Class archetypes and Fig. 2",
+  "4.3 Nearest adversaries, Fig. 4 caption and Table 2",
+  "5 Limitations and future directions",
+  "6 Conclusion",
+  "Author affiliations, data and code availability"
+ ],
+ "pages_total": 20,
+ "pages_read": 12,
+ "pages_skimmed": 8,
+ "pages_read_list": [
+  2,
+  3,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  16,
+  20
+ ],
+ "pages_skimmed_list": [
+  1,
+  4,
+  5,
+  14,
+  15,
+  17,
+  18,
+  19
+ ],
+ "note": "Page 1 of the PDF is the NRC archive cover sheet; the article itself is 19 pages. Skimmed pages are related work (2), Sect. 4.4 to 4.5 and references; nothing is claimed from them.",
+ "figures_total": 8,
+ "figures_inspected": [
+  "Fig. 2 (rendered page 10 as an image; CIFAR-10 panel: safe TP rate near 0.75 to 1.0 per class, border near 0.05 to 0.15, rare and noise near 0)",
+  "Table 2 (text)",
+  "Table 1 (text)"
+ ],
+ "code": {
+  "repo": "https://github.com/dd1github/XAI_for_Imbalanced_Learning",
+  "commit": "9496e71972a604c1f09a123367c52bf5daf9d36e",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "arch_NNB.py",
+    "lines": 110
+   },
+   {
+    "path": "README.md",
+    "lines": 29
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "saliency_texture.py",
+   "reason": "colour-band result (Sect. 4.5) not reproduced"
+  },
+  {
+   "path": "FE_idx_density.py",
+   "reason": "feature-overlap result (Sect. 4.4) not reproduced"
+  },
+  {
+   "path": "k_mediod_viz.py",
+   "reason": "prototype images (Fig. 3) not reproduced"
+  },
+  {
+   "path": "extract_FE.py, resnet_XAI.py, imbalance_cifar.py, class_accuracy.py, NNB_FP_bar.py, utils.py",
+   "reason": "not read yet; the next stage reads them only if it trains or loads a model"
+  }
+ ],
+ "open_questions": [
+  "Table 2 KLD code is not in the repository by text search; which direction of KL (validation FP distribution vs NNB distribution) and what smoothing for zero bins?",
+  "Is the Table 2 NNB distribution built from training instances that the model got wrong (Algorithm 1 says false positives during training) or from all training instances?",
+  "Does the released CE_cifar10_train.csv come from the same 200-epoch model that produced Table 2?",
+  "How is the random baseline distribution in Table 2 drawn, and over how many draws?"
+ ]
+}

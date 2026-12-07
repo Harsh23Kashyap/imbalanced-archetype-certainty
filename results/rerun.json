@@ -1,0 +1,50 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv built from environment/uv.lock, not rebuilt); python -B -I, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, XDG_CACHE_HOME set to an empty directory inside the new run directory (removed afterwards); new run directory results/runs/rerun-1",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 XDG_CACHE_HOME=./results/runs/rerun-1/cache SKLEARN_NO_OPENMP=0 ./environment/.venv/bin/python -B -I ./scripts/run_endpoint.py ./results/runs/rerun-1"
+ ],
+ "scope": "run_endpoint.py computes both methods (negative neighbour count, K = 5 archetypes) and the control (negative softmax certainty), the bootstrap interval, the mechanism check and all secondary measures in one run, so one rerun covers every method and the control.",
+ "original": "results/runs/endpoint-1/result.json",
+ "rerun": "results/runs/rerun-1/result.json",
+ "compared": [
+  "auroc_neg_certainty",
+  "auroc_neg_nc",
+  "ci95[0]",
+  "ci95[1]",
+  "ci_halfwidth",
+  "cohort_errors",
+  "cohort_rows",
+  "diff_nc_minus_certainty",
+  "embeddings_sha256",
+  "margin",
+  "mechanism_auroc_certainty_within_safe",
+  "mechanism_safe_errors",
+  "mechanism_safe_rows",
+  "reps",
+  "secondary_archetype_change_k5_to_k10",
+  "secondary_error_rate_by_archetype.border[0]",
+  "secondary_error_rate_by_archetype.border[1]",
+  "secondary_error_rate_by_archetype.outlier[0]",
+  "secondary_error_rate_by_archetype.outlier[1]",
+  "secondary_error_rate_by_archetype.rare[0]",
+  "secondary_error_rate_by_archetype.rare[1]",
+  "secondary_error_rate_by_archetype.safe[0]",
+  "secondary_error_rate_by_archetype.safe[1]",
+  "seed",
+  "verdict"
+ ],
+ "excluded_fields": [
+  "progress.jsonl timestamps",
+  "stdout.log",
+  "receipt timing"
+ ],
+ "tolerances": {
+  "floats": "equal after rounding to 6 decimal places (PROTOCOL.md Rerun tolerance)",
+  "integers, strings, verdict": "exact"
+ },
+ "fields_compared": 25,
+ "fields_bit_identical": 25,
+ "matched": true,
+ "differences": []
+}
