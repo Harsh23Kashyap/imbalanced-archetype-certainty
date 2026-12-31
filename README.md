@@ -1,5 +1,7 @@
 # Neighbour archetypes against softmax certainty on imbalanced CIFAR-10
 
+[Study website](https://harsh23kashyap.github.io/imbalanced-archetype-certainty/)
+
 An independent study of "Understanding imbalanced data: XAI & interpretable ML framework" (Dablain, Bellinger, Krawczyk, Aha, Chawla; Machine Learning 2024, DOI 10.1007/s10994-023-06414-w). The paper labels each training example by how many of its K = 5 nearest neighbours in the network's embedding share its class: safe, border, rare or outlier. This project reproduces those labels from the authors' released data, then measures one narrower question.
 
 ## Question
