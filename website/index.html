@@ -15,6 +15,7 @@
   }
 }
 </style>
+<style>.opening-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:0.2em}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +30,7 @@
         <div class="opening-text">
           <p class="kicker">Independent study of a Machine Learning paper on imbalanced data</p>
           <h1>Do the paper's neighbour archetypes find a CNN's training errors better than its own certainty?</h1>
+          <p><a class="opening-jump" href="#bench">Compare saved classifier cases</a></p>
           <p class="lede">Dablain, Bellinger, Krawczyk, Aha and Chawla sort each training image into safe, border, rare or outlier by how many of its 5 nearest neighbours in the network's feature space share its class. We re-derived those labels from their released CIFAR-10 embeddings, then asked a narrower question the paper does not test: which signal ranks the model's own training errors better.</p>
           <dl class="pair-list results">
             <dt>What the paper showed, replayed</dt>
@@ -79,7 +81,7 @@
         </section>
       </div>
 
-      <section id="bench" class="bench" aria-labelledby="bench-h">
+      <section id="bench" tabindex="-1" class="bench" aria-labelledby="bench-h">
         <h2 id="bench-h">Drawer bench: single rows from the held-out cohort</h2>
         <p id="case-rule" class="muted"></p>
         <div class="bench-grid">
